@@ -22,11 +22,13 @@ def get_proxy() -> str | None:
 
 
 def default_client(**kwargs: Any) -> httpx.AsyncClient:
-    """创建兼容系统代理的异步客户端。"""
+    """创建默认异步 HTTP 客户端，自动读取系统代理。"""
     proxy = get_proxy()
-    if proxy:
-        kwargs.setdefault("transport", httpx.AsyncHTTPTransport(proxy=proxy))
+    if "transport" not in kwargs:
+        kwargs["transport"] = httpx.AsyncHTTPTransport(proxy=proxy, retries=2)
     kwargs.setdefault("trust_env", True)
+    kwargs.setdefault("timeout", httpx.Timeout(15.0, connect=5.0))
+    kwargs.setdefault("limits", httpx.Limits(max_connections=50, max_keepalive_connections=20))
     headers = dict(kwargs.get("headers") or {})
     headers.setdefault("Accept-Encoding", "gzip, deflate")
     kwargs["headers"] = headers

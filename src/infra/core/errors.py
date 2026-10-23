@@ -11,6 +11,9 @@ class Code:
     RESOURCE_NOT_FOUND = 10004
     UPSTREAM_ERROR = 10005
     RATE_LIMITED = 10006
+    NOT_FOUND = 10007
+    METHOD_NOT_ALLOWED = 10008
+    INTERNAL_ERROR = 10009
 
 
 class InfraError(Exception):
@@ -54,3 +57,7 @@ class RateLimitedError(InfraError):
 
 def ok(data: Any = None) -> dict[str, Any]:
     return {"code": Code.OK, "message": "ok", "data": data if data is not None else {}}
+
+
+def fail(code: int, message: str, data: Any = None) -> dict[str, Any]:
+    return {"code": code, "message": message, "data": data if data is not None else {}}
