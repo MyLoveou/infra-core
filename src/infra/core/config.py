@@ -47,6 +47,7 @@ class MediaConfig:
     tool_dir: str = "tools/media"
     ffmpeg: str = "ffmpeg"
     ffprobe: str = "ffprobe"
+    imagemagick: str = "magick"
     realesrgan: str = f"realesrgan/realesrgan-ncnn-vulkan{_EXE}"
     realcugan: str = f"realcugan/realcugan-ncnn-vulkan{_EXE}"
     waifu2x: str = f"waifu2x/waifu2x-ncnn-vulkan{_EXE}"
