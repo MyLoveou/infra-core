@@ -58,12 +58,23 @@ class MediaConfig:
 
 
 @dataclass
+class CoverCacheConfig:
+    """漫画封面缓存：本地落盘，不随项目分发。"""
+
+    dir: str = ".cache/covers"
+    ttl_hours: int = 168
+    max_bytes: int = 5_000_000
+    enabled: bool = True
+
+
+@dataclass
 class Settings:
     redis: RedisConfig = field(default_factory=RedisConfig)
     service: ServiceConfig = field(default_factory=ServiceConfig)
     ciweimao: CiweimaoConfig = field(default_factory=CiweimaoConfig)
     proxy: ProxyConfig = field(default_factory=ProxyConfig)
     media: MediaConfig = field(default_factory=MediaConfig)
+    covers: CoverCacheConfig = field(default_factory=CoverCacheConfig)
 
     @classmethod
     def load(cls, path: str | Path | None = None) -> Settings:
@@ -77,6 +88,7 @@ class Settings:
             ciweimao=CiweimaoConfig(**data.get("ciweimao", {})),
             proxy=ProxyConfig(**data.get("proxy", {})),
             media=MediaConfig(**data.get("media", {})),
+            covers=CoverCacheConfig(**data.get("covers", {})),
         )
         return _apply_env(settings)
 
@@ -99,4 +111,6 @@ def _apply_env(settings: Settings) -> Settings:
         settings.service.rate_limit_per_minute = int(env["INFRA_RATE_LIMIT_PER_MINUTE"])
     if env.get("INFRA_MEDIA_TOOL_DIR"):
         settings.media.tool_dir = env["INFRA_MEDIA_TOOL_DIR"]
+    if env.get("INFRA_COVER_CACHE_DIR"):
+        settings.covers.dir = env["INFRA_COVER_CACHE_DIR"]
     return settings
