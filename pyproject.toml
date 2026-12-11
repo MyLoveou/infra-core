@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "myloveou-infra-core"
-version = "0.5.0"
+version = "0.5.1"
 description = "infra core：配置、日志、错误、网络代理"
 requires-python = ">=3.11"
 dependencies = [
